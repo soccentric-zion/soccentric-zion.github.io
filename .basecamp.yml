@@ -1,0 +1,8 @@
+# Basecamp pipeline. This repository has nothing to compile; `make build`
+# prints a no-op message so every repository runs the same pipeline.
+# Needs only make. No sudo is used anywhere.
+version: 1
+
+stages:
+  - name: build
+    run: make build
