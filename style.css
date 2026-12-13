@@ -930,6 +930,6 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 .arch{border-radius:6px}
 
 /* wordmark: all caps */
-.brand,.brand span{text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.brand,.brand span{font-family:"Source Serif 4",Charter,Georgia,serif;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
 .brand span{margin-right:-.14em}
 @media(max-width:420px){.brand,.brand span{letter-spacing:.1em}.brand span{margin-right:-.1em}}
