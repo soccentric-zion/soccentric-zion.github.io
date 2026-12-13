@@ -928,3 +928,8 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 :root[data-theme="light"]{--accent-2:#3f6786;--accent-3:#3f7a55}
 :root:not([data-theme="light"]){--accent-2:#8fb0cc;--accent-3:#7fb592}
 .arch{border-radius:6px}
+
+/* wordmark: all caps */
+.brand,.brand span{text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.brand span{margin-right:-.14em}
+@media(max-width:420px){.brand,.brand span{letter-spacing:.1em}.brand span{margin-right:-.1em}}
