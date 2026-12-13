@@ -936,18 +936,3 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 .brand i,.brand em{font-style:italic;font-weight:500;padding-right:.04em}
 .brand .mark,.brand .mark-logo{width:26px;height:26px;flex:none}
 @media(max-width:420px){.brand{font-size:16px;letter-spacing:.1em;gap:9px}.brand span{margin-right:-.1em}.brand .mark,.brand .mark-logo{width:22px;height:22px}}
-
-/* How it fits together: more room, more presence */
-.arch{margin:26px 0 14px;padding:34px 30px;border-radius:16px;border:1px solid var(--line-2);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(20,16,10,.28)}
-.arch-svg .box,.arch-svg .box.prod,.arch-svg .box.vv,.arch-svg .box.fac{stroke-width:1.75!important;filter:drop-shadow(0 8px 14px rgba(20,16,10,.12))!important}
-.arch-svg .box.prod{fill:color-mix(in srgb,var(--accent) 14%,var(--bg-2))!important;stroke:var(--accent)!important}
-.arch-svg .box.vv{fill:color-mix(in srgb,var(--accent-2,#3b6ea5) 15%,var(--bg-2))!important;stroke:var(--accent-2,#3b6ea5)!important}
-.arch-svg .box.inner{fill:var(--bg)!important;filter:none!important}
-.arch-svg .bt{font-size:17px!important;font-weight:650}
-.arch-svg .bt.sm{font-size:12.5px!important}.arch-svg .box.inner~.bs{font-size:11.5px!important}
-.arch-svg .bs{font-size:14px!important}
-.arch-svg .edge{stroke-width:2!important;stroke:var(--ink)!important}
-.arch-svg .ah{fill:var(--ink)!important}
-.arch-svg .edge-t{font-size:12.5px;fill:var(--ink-2)}
-.arch-svg .device{stroke-width:1.75!important;stroke:var(--accent)!important;stroke-opacity:.55}
-.arch-svg a:hover .box,.arch-svg a:focus .box{filter:drop-shadow(0 14px 22px rgba(20,16,10,.2))!important;stroke-width:2.75!important}
