@@ -927,3 +927,4 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 /* secondary series colors: toned down to sit beside copper (no violet) */
 :root[data-theme="light"]{--accent-2:#3f6786;--accent-3:#3f7a55}
 :root:not([data-theme="light"]){--accent-2:#8fb0cc;--accent-3:#7fb592}
+.arch{border-radius:6px}
