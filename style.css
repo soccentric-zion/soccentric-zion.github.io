@@ -929,7 +929,9 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 :root:not([data-theme="light"]){--accent-2:#8fb0cc;--accent-3:#7fb592}
 .arch{border-radius:6px}
 
-/* wordmark: all caps */
-.brand,.brand span{font-family:"Source Serif 4",Charter,Georgia,serif;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
-.brand span{margin-right:-.14em}
-@media(max-width:420px){.brand,.brand span{letter-spacing:.1em}.brand span{margin-right:-.1em}}
+/* SoCcentric logo: one wordmark everywhere. Serif capitals with an italic I. */
+.brand{display:inline-flex;align-items:center;gap:11px;font-family:"Source Serif 4",Charter,Georgia,serif;font-size:19px;font-weight:500;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.brand span{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;margin-right:-.14em}
+.brand i,.brand em{font-style:italic;font-weight:inherit}
+.brand .mark,.brand .mark-logo{width:26px;height:26px;flex:none}
+@media(max-width:420px){.brand{font-size:16px;letter-spacing:.1em;gap:9px}.brand span{margin-right:-.1em}.brand .mark,.brand .mark-logo{width:22px;height:22px}}
