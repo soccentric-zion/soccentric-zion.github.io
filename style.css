@@ -703,95 +703,6 @@ footer{padding:28px 0 42px;font-size:13.5px}
   section{padding:36px 0}
 }
 
-/* =====================================================================
-   Max Ultra Motion System (v4):
-   - Top scroll progress bar
-   - Hero ambient aurora energy field + interactive grab-to-orbit 3D canvas
-   - Staggered hero entrance choreography & animated italic gradient sheen
-   - Scroll-triggered staggered reveals (progressive enhancement via html.js-anim)
-   - Cursor-tracking spotlight glow & 3D perspective micro-tilt on cards
-   - Magnetic buttons with light-sweep sheen & tactile press feedback
-   - Live ambient data-packet pulses on architecture diagram lanes
-   ===================================================================== */
-
-/* scroll progress indicator */
-.scroll-progress{
-  position:fixed;top:0;left:0;height:2.5px;width:100%;z-index:40;
-  transform-origin:0 50%;transform:scaleX(var(--scroll,0));
-  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
-  box-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent);
-  pointer-events:none;will-change:transform;
-}
-
-/* hero ambient aurora field + interactive 3D canvas */
-.hero{position:relative;isolation:isolate}
-.hero::before{
-  content:"";position:absolute;inset:-40px -10% -20px -10%;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(520px 360px at 78% 48%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 68%),
-    radial-gradient(460px 320px at 66% 32%, color-mix(in srgb,var(--accent-2) 13%,transparent), transparent 70%),
-    radial-gradient(380px 280px at 84% 72%, color-mix(in srgb,var(--accent-3) 10%,transparent), transparent 72%);
-  animation:auroraDrift 14s ease-in-out infinite alternate;
-  will-change:transform,opacity;
-}
-@keyframes auroraDrift{
-  0%{transform:translate3d(0,0,0) scale(1);opacity:.85}
-  50%{transform:translate3d(-18px,10px,0) scale(1.06);opacity:1}
-  100%{transform:translate3d(14px,-12px,0) scale(1.03);opacity:.9}
-}
-.hero3d{pointer-events:auto!important;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--accent) 18%,transparent))}
-.hero3d.grabbing{cursor:grabbing}
-.hero .wrap{pointer-events:none}
-.hero .wrap *{pointer-events:auto}
-
-/* hero entrance choreography */
-@keyframes heroRise{
-  0%{opacity:0;transform:translate3d(0,22px,0);filter:blur(6px)}
-  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
-}
-html.js-anim .hero .eyebrow{animation:heroRise .7s cubic-bezier(.16,1,.3,1) .04s both}
-html.js-anim .hero h1{animation:heroRise .8s cubic-bezier(.16,1,.3,1) .11s both}
-html.js-anim .hero .pitch{animation:heroRise .8s cubic-bezier(.16,1,.3,1) .18s both}
-html.js-anim .hero .lead{animation:heroRise .8s cubic-bezier(.16,1,.3,1) .24s both}
-html.js-anim .hero .chips{animation:heroRise .8s cubic-bezier(.16,1,.3,1) .30s both}
-html.js-anim .hero .btns{animation:heroRise .8s cubic-bezier(.16,1,.3,1) .36s both}
-html.js-anim .hero .byline{animation:heroRise .8s cubic-bezier(.16,1,.3,1) .42s both}
-
-/* animated gradient sheen on italic serif accents */
-h1 em,h2 em,.pitch em,.closing h3 em{
-  background:linear-gradient(110deg,var(--accent) 0%,var(--accent) 38%,color-mix(in srgb,var(--accent-2) 70%,#fff) 50%,var(--accent) 62%,var(--accent) 100%);
-  background-size:240% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:textSheen 7s ease-in-out infinite;
-}
-@keyframes textSheen{
-  0%,100%{background-position:100% 50%}
-  50%{background-position:0% 50%}
-}
-
-/* brand chip subtle breathing pulse */
-.brand .mark{transition:transform .55s cubic-bezier(.16,1,.3,1),filter .4s var(--ease)}
-.brand .mark .die{animation:diePulse 3.6s ease-in-out infinite}
-@keyframes diePulse{0%,100%{opacity:1}50%{opacity:.45}}
-.brand:hover .mark{transform:rotate(90deg) scale(1.08);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
-
-/* primary buttons & nav CTA: sheen sweep + magnetic physics */
-.btn,nav a.hire{
-  position:relative;overflow:hidden;
-  transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .25s var(--ease),box-shadow .3s var(--ease),filter .25s var(--ease);
-  will-change:transform;
-}
-.btn.primary::after,nav a.hire::after{
-  content:"";position:absolute;inset:0;width:55%;
-  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.32) 50%,transparent 100%);
-  transform:translateX(-150%) skewX(-20deg);
-  transition:transform .7s cubic-bezier(.16,1,.3,1);
-  pointer-events:none;
-}
-.btn.primary:hover::after,nav a.hire:hover::after{transform:translateX(260%) skewX(-20deg)}
-.btn.primary:hover,nav a.hire:hover{box-shadow:0 10px 26px -8px color-mix(in srgb,var(--accent) 65%,transparent)}
-.btn:active,nav a.hire:active{transform:scale(.96)!important}
-
 /* chips, industry tags, repo tech & footer links: clean typographic style (no pills) */
 .chips{gap:6px 0;margin:0 0 24px;align-items:center}
 .chips span{
@@ -833,68 +744,89 @@ h1 em,h2 em,.pitch em,.closing h3 em{
 .others a:hover{color:var(--ink);box-shadow:none;transform:none}
 .others a:hover::after{transform:scaleX(1)}
 
-/* scroll-triggered staggered reveals */
-html.js-anim .reveal{
-  opacity:0;
-  transform:translate3d(0,26px,0) scale(.985);
-  transition:
-    opacity .7s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 55ms),
-    transform .75s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 55ms),
-    border-color .35s var(--ease),
-    box-shadow .35s var(--ease);
-  will-change:opacity,transform;
-}
-html.js-anim .reveal.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
-
-/* cursor-tracking radial spotlight glow + 3D perspective micro-tilt on cards */
-.tilt-card{position:relative;overflow:hidden;transform-style:preserve-3d}
-.tilt-card::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);
-  opacity:0;transition:opacity .3s var(--ease);
-}
-.tilt-card:hover::before{opacity:1}
-.tilt-card > *{position:relative;z-index:1}
-.diff.tilt-card::before{
-  width:auto;right:0;bottom:0;top:0;left:0;
-  background:
-    linear-gradient(90deg,var(--accent) 0,var(--accent) 3px,transparent 3px),
-    radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);
-  opacity:1;
-}
-.diff.tilt-card:not(:hover)::before{
-  background:linear-gradient(90deg,var(--accent) 0,var(--accent) 3px,transparent 3px);
-}
-.tilt-card.tilting{
-  transition:border-color .25s var(--ease),box-shadow .25s var(--ease)!important;
-  box-shadow:0 18px 36px -16px color-mix(in srgb,var(--accent) 42%,transparent),0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent);
-}
-
-/* live ambient data-packet pulses on architecture diagram */
-.arch-svg .edge-pulse{
-  stroke:var(--accent);stroke-width:1.45;stroke-linecap:round;fill:none;
-  stroke-dasharray:8 52;stroke-dashoffset:60;opacity:.34;
-  animation:packetFlow 2.8s linear infinite;
-  pointer-events:none;
-}
-.arch-svg .edge-g:nth-of-type(even) .edge-pulse{stroke:var(--accent-2);animation-duration:3.2s;animation-delay:-1.1s}
-.arch-svg .edge-g:nth-of-type(3n) .edge-pulse{stroke:var(--accent-3);animation-duration:3s;animation-delay:-.6s}
-.arch-svg.hovering .edge-g:not(.on) .edge-pulse{opacity:0}
-.arch-svg.hovering .edge-g.on .edge-pulse{opacity:.9;stroke:var(--accent);stroke-width:1.8;animation-duration:1s}
-.arch-svg .node.focus .pill{filter:drop-shadow(0 4px 12px rgba(0,0,0,.14))}
-@keyframes packetFlow{to{stroke-dashoffset:0}}
-
 /* copy button pop feedback */
 .code .copy{transition:transform .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease)}
 .code .copy.copied{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:scale(1.06)}
 
-/* reduced motion: disable all continuous, entrance, spotlight-tilt & pulse animations */
-@media(prefers-reduced-motion:reduce){
-  .hero::before,h1 em,h2 em,.pitch em,.closing h3 em,.brand .mark .die,.arch-svg .edge-pulse,.arch-svg .zdot-halo{animation:none!important}
-  h1 em,h2 em,.pitch em,.closing h3 em{background:none!important;color:var(--accent)!important;-webkit-text-fill-color:initial}
-  html.js-anim .reveal,html.js-anim .hero *{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
-  .btn.primary::after,nav a.hire::after{display:none}
-  .arch-svg .edge-pulse{display:none}
-  .scroll-progress{display:none}
-}
+/* =====================================================================
+   Quiet chrome. Accent is copper-coral, used for the primary action,
+   the current selection and the one phrase per heading. Motion explains
+   state only: short color and surface changes, one fade-and-rise on load.
+   ===================================================================== */
+:root{--ease:cubic-bezier(.22,.8,.24,1);--accent-text:#b23a1f}
+:root[data-theme="dark"],:root:not([data-theme="light"]){--accent-text:var(--accent)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--accent-text:#b23a1f}}
 
+/* labels: sentence case, no wide tracking */
+.eyebrow,.help-box .eyebrow,.ctaband .eyebrow{text-transform:none;letter-spacing:0;font:500 13px var(--mono);color:var(--muted)}
+.built b,.glance li span,.rcard .rrole{text-transform:none;letter-spacing:0;font:500 12px var(--mono);color:var(--muted)}
+.rcard .rrole{color:var(--accent-text)}
+th{text-transform:none;letter-spacing:0;font:500 12px var(--mono);color:var(--muted)}
+.arch-svg .zone{font:500 12px var(--mono);letter-spacing:0}
+.brand,.brand span{text-transform:none;letter-spacing:-.01em;font:600 17px/1 var(--display);gap:10px}
+@media(max-width:420px){.brand{font-size:15px;letter-spacing:-.01em;gap:8px}}
+
+/* headline accent: upright, one color, no italic serif, no gradient sheen */
+h1 em,h2 em,.pitch em,.closing h3 em,.lead em,.card .cpitch em{
+  font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;letter-spacing:inherit;
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:var(--accent-text);-webkit-text-fill-color:currentColor;animation:none}
+.pull{font:500 clamp(22px,2.8vw,30px)/1.3 var(--display);font-style:normal;letter-spacing:-.015em}
+
+/* list markers: small solid squares instead of glyphs */
+.ticks li::before,.svc li::before{content:"";width:5px;height:5px;top:.7em;left:4px;border-radius:1px;background:var(--accent-text);font-weight:400}
+
+/* hero: no aurora, no glow, no progress bar */
+.hero::before{display:none;animation:none}
+.hero3d{filter:none}
+.scroll-progress{display:none}
+
+/* brand mark: still, one quick turn on hover */
+.brand .mark .die{animation:none}
+.brand:hover .mark{transform:rotate(90deg);filter:none}
+
+/* buttons: flat fills, color change on hover, tiny press */
+.btn,nav a.hire{overflow:visible;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease);will-change:auto}
+.btn.primary::after,nav a.hire::after{display:none}
+.btn.primary:hover,nav a.hire:hover{box-shadow:none;filter:none;background:color-mix(in srgb,var(--accent) 88%,var(--ink))}
+.btn:active,nav a.hire:active{transform:scale(.98)!important}
+.btn:focus-visible,nav a:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* cards: hover is a border step, nothing lifts, glows or tilts */
+.card,.diff,.hw-fam,.hw-demo,.glance,.rcard,.tilt-card{transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.card:hover,.diff:hover,.hw-fam:hover,.hw-demo:hover,.glance:hover,.rcard:hover,.tilt-card:hover,.tilt-card.tilting{
+  transform:none!important;box-shadow:none!important;border-color:var(--line-2)}
+.tilt-card{overflow:visible;transform-style:flat}
+.tilt-card::before,.card::before,.hw-fam::before,.glance::before{display:none}
+.diff.tilt-card::before,.diff.tilt-card:not(:hover)::before{display:block;opacity:1;background:var(--accent);width:3px;right:auto}
+.rcard:target{animation:none;outline:2px solid var(--accent);outline-offset:2px}
+
+/* chips, tags, links: typographic, no lift */
+.inds li{transition:color .2s var(--ease)}
+.inds li:hover{transform:none}
+.inds li:hover::before{transform:none}
+.others a{transition:color .2s var(--ease)}
+
+/* diagram: static schematic; only the hovered lane lights up */
+.arch-svg .edge-pulse{display:none}
+.arch-svg .edge-g.on .edge{animation:none}
+.arch-svg .node.focus .box.prod,.arch-svg .node.focus .box.vv,.arch-svg .node.focus .box.fac,.arch-svg .node.focus .pill{filter:none}
+.arch-svg .zdot-halo{display:none}
+.arch{border-radius:12px}
+
+/* copy button */
+.code .copy.copied{transform:none}
+
+/* one entrance on load, a short fade and rise */
+@keyframes heroRise{0%{opacity:0;transform:translate3d(0,8px,0)}100%{opacity:1;transform:none}}
+html.js-anim .hero .eyebrow,html.js-anim .hero h1,html.js-anim .hero .pitch,html.js-anim .hero .lead,
+html.js-anim .hero .chips,html.js-anim .hero .btns,html.js-anim .hero .byline{animation:heroRise .4s var(--ease) both}
+html.js-anim .hero h1{animation-delay:.04s}html.js-anim .hero .pitch{animation-delay:.08s}
+html.js-anim .hero .lead{animation-delay:.12s}html.js-anim .hero .chips{animation-delay:.16s}
+html.js-anim .hero .btns{animation-delay:.2s}html.js-anim .hero .byline{animation-delay:.24s}
+html.js-anim .reveal{opacity:0;transform:translate3d(0,8px,0);will-change:auto;
+  transition:opacity .35s var(--ease) calc(var(--i,0)*30ms),transform .35s var(--ease) calc(var(--i,0)*30ms)}
+html.js-anim .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.js-anim .reveal,html.js-anim .hero *{opacity:1!important;transform:none!important;animation:none!important}
+}
