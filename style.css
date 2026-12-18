@@ -936,3 +936,9 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 .brand i,.brand em{font-style:italic;font-weight:500;padding-right:.04em}
 .brand .mark,.brand .mark-logo{width:26px;height:26px;flex:none}
 @media(max-width:420px){.brand{font-size:16px;letter-spacing:.1em;gap:9px}.brand span{margin-right:-.1em}.brand .mark,.brand .mark-logo{width:22px;height:22px}}
+
+/* ---- hero: the board's 3D render replaces the animation ---- */
+.hero-pcb{display:block;width:min(900px,calc(100% - 40px));height:auto;margin:56px auto 0;border-radius:16px;border:1px solid var(--line);
+ box-shadow:0 24px 48px -24px rgba(0,0,0,.35);position:relative;z-index:1}
+.hero:has(.hero-pcb)::after{display:none}
+@media(max-width:720px){.hero-pcb{margin-top:36px;border-radius:12px}}
