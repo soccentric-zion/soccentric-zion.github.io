@@ -949,3 +949,26 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 @media(max-width:1100px){.hero-pcb{position:static;display:block;transform:none;width:min(480px,86%);margin:40px auto 0;animation:none}
  .hero:has(.hero-pcb) h1{text-shadow:none}}
 @media(prefers-reduced-motion:reduce){.hero-pcb{animation:none}}
+
+/* ---- flow: scroll-linked motion layer (decoration only; see flow.js) ---- */
+html.flow .scroll-progress{display:block;position:fixed;top:0;left:0;right:0;height:2px;z-index:50;pointer-events:none;
+ background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));transform-origin:0 50%;transform:scaleX(var(--flow,0))}
+html.flow .hero-pcb{translate:0 0;will-change:translate}
+html.flow p.lit .w{opacity:.24;transition:opacity .12s linear}
+html.flow h2.reveal em{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .9s var(--ease) .25s}
+html.flow h2.reveal.in em{background-size:100% 2px}
+html.flow .rcard:hover,html.flow .diff:hover,html.flow .hw-fam:hover,html.flow .glance:hover,html.flow .note:hover{
+ background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+html.flow .btn.primary{position:relative;overflow:hidden}
+html.flow .btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);
+ transform:translateX(-120%);transition:transform .7s var(--ease)}
+html.flow .btn.primary:hover::after{transform:translateX(120%)}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.rail.show{opacity:1;pointer-events:auto}
+.rail a{position:relative;display:flex;align-items:center;justify-content:center;width:18px;height:22px;color:var(--muted);text-decoration:none;font:500 11.5px/1 var(--mono)}
+.rail a span{position:absolute;right:24px;top:50%;margin-top:-12px;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;background:var(--bg);padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.rail a i{width:7px;height:7px;border-radius:50%;background:var(--line-2,var(--line));transition:background .25s,transform .25s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a.on i{background:var(--accent);transform:scale(1.5)}
+.rail a:hover i{background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.rail{display:none}}

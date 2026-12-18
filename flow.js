@@ -1,0 +1,122 @@
+// Scroll flow for the platform pages: progress bar, section rail, scroll-lit text,
+// board parallax, count-up numbers and a one-pass walk through the architecture diagram.
+// Everything here is decoration: without JavaScript, or with reduced motion, the page is unchanged.
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = document.documentElement, vh = innerHeight, fine = matchMedia("(pointer:fine)").matches;
+  root.classList.add("flow");
+  addEventListener("resize", function () { vh = innerHeight; });
+
+  // ---- scroll-lit text: words brighten as their paragraph moves through the reading band
+  var lit = [];
+  document.querySelectorAll(".why-grid > div > p:not(.built), section > .wrap > .sub:not(.catb)").forEach(function (p) {
+    var words = [];
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            var s = document.createElement("span"); s.className = "w"; s.textContent = t; frag.appendChild(s); words.push(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|SVG)$/i.test(n.tagName)) walk(n);
+      });
+    })(p);
+    if (words.length > 3) { p.classList.add("lit"); lit.push({ p: p, w: words }); }
+  });
+
+  // ---- hero board: slow drift on scroll, small follow on the pointer
+  var pcb = document.querySelector(".hero-pcb"), hero = document.querySelector(".hero"), px = 0, py = 0, tx = 0, ty = 0;
+  if (pcb && hero && fine) {
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 18; ty = ((e.clientY - r.top) / r.height - 0.5) * 12;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", function () { tx = ty = 0; });
+  }
+
+  // ---- section rail (dots at the right edge, wide screens only)
+  var secs = [].slice.call(document.querySelectorAll("main section[id], section[id]")).filter(function (s, i, a) { return a.indexOf(s) === i; });
+  var rail = null, dots = [];
+  if (secs.length > 2 && matchMedia("(min-width:1280px)").matches) {
+    rail = document.createElement("nav"); rail.className = "rail"; rail.setAttribute("aria-label", "Sections");
+    secs.forEach(function (s) {
+      var h = s.querySelector("h2"), label = h ? h.textContent.trim() : s.id;
+      var a = document.createElement("a"); a.href = "#" + s.id; a.setAttribute("aria-label", label);
+      a.innerHTML = "<i></i><span>" + label.replace(/</g, "&lt;") + "</span>"; rail.appendChild(a); dots.push({ a: a, s: s });
+    });
+    document.body.appendChild(rail);
+  }
+
+  // ---- one frame of everything that depends on scroll position
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = scrollY, max = root.scrollHeight - vh;
+    root.style.setProperty("--flow", max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+    lit.forEach(function (it) {
+      var r = it.p.getBoundingClientRect();
+      if (r.bottom < -40 || r.top > vh + 40) return;
+      var t = (vh * 0.88 - r.top) / (vh * 0.42 + r.height * 0.6);
+      t = Math.min(1, Math.max(0, t));
+      var n = it.w.length, k = t * (n + 4);
+      for (var i = 0; i < n; i++) {
+        var o = Math.min(1, Math.max(0, k - i)); it.w[i].style.opacity = (0.24 + 0.76 * o).toFixed(2);
+      }
+    });
+    if (pcb) {
+      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      var drift = Math.min(vh, y) * 0.1;
+      pcb.style.setProperty("translate", px.toFixed(1) + "px " + (py + drift).toFixed(1) + "px");
+      if (Math.abs(tx - px) > 0.2 || Math.abs(ty - py) > 0.2) request();
+    }
+    if (rail) {
+      var cur = null, line = vh * 0.4;
+      dots.forEach(function (d) { if (d.s.getBoundingClientRect().top <= line) cur = d; });
+      dots.forEach(function (d) { d.a.classList.toggle("on", d === cur); });
+      rail.classList.toggle("show", y > vh * 0.5);
+    }
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener("scroll", request, { passive: true }); addEventListener("resize", request);
+  frame();
+
+  // ---- count-up for "N public repositories" style chips
+  var counters = [];
+  document.querySelectorAll(".chips span").forEach(function (el) {
+    var m = el.textContent.match(/^(\d+)(\s.+)$/);
+    if (m && +m[1] > 1) { counters.push({ el: el, n: +m[1], rest: m[2] }); el.textContent = "0" + m[2]; }
+  });
+  function countUp(c) {
+    var t0 = performance.now(), d = 900;
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 3);
+      c.el.textContent = Math.round(c.n * e) + c.rest; if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if (counters.length) setTimeout(function () { counters.forEach(countUp); }, 450);
+
+  // ---- architecture diagram: walk each entry path once when it first comes into view
+  var svg = document.querySelector(".arch-svg");
+  if (svg && "IntersectionObserver" in window) {
+    var edges = [].slice.call(svg.querySelectorAll(".edge-g")), from = {}, to = {};
+    edges.forEach(function (g) { from[g.getAttribute("data-from")] = 1; to[g.getAttribute("data-to")] = 1; });
+    var starts = [].slice.call(svg.querySelectorAll(".node")).filter(function (n) {
+      var k = n.getAttribute("data-node"); return from[k] && !to[k];
+    });
+    var busy = true, timers = [];
+    svg.addEventListener("pointerenter", function () { busy = false; timers.forEach(clearTimeout); });
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      busy = true;
+      starts.forEach(function (n, i) {
+        timers.push(setTimeout(function () { n.dispatchEvent(new Event("mouseenter")); }, 700 + i * 1300));
+      });
+      timers.push(setTimeout(function () { svg.dispatchEvent(new Event("mouseleave")); }, 700 + starts.length * 1300));
+    }, { threshold: 0.6 });
+    io.observe(svg);
+  }
+})();
