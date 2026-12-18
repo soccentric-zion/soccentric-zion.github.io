@@ -33,7 +33,7 @@
   if (pcb && hero && fine) {
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 18; ty = ((e.clientY - r.top) / r.height - 0.5) * 12;
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 40; ty = ((e.clientY - r.top) / r.height - 0.5) * 26;
     }, { passive: true });
     hero.addEventListener("pointerleave", function () { tx = ty = 0; });
   }
@@ -52,6 +52,8 @@
   }
 
   // ---- one frame of everything that depends on scroll position
+  var drifters = [].slice.call(document.querySelectorAll(".cards > *, .diffs > *, .pillars > div, .hw > *"));
+  drifters.forEach(function (el, i) { el._k = 14 + (i % 3) * 9; });
   var ticking = false;
   function frame() {
     ticking = false;
@@ -64,12 +66,17 @@
       t = Math.min(1, Math.max(0, t));
       var n = it.w.length, k = t * (n + 4);
       for (var i = 0; i < n; i++) {
-        var o = Math.min(1, Math.max(0, k - i)); it.w[i].style.opacity = (0.24 + 0.76 * o).toFixed(2);
+        var o = Math.min(1, Math.max(0, k - i)); it.w[i].style.opacity = (0.12 + 0.88 * o).toFixed(2);
       }
+    });
+    drifters.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      el.style.setProperty("--dy", (((r.top + r.height / 2 - vh / 2) / vh) * el._k).toFixed(1) + "px");
     });
     if (pcb) {
       px += (tx - px) * 0.08; py += (ty - py) * 0.08;
-      var drift = Math.min(vh, y) * 0.1;
+      var drift = Math.min(vh * 1.2, y) * 0.24;
       pcb.style.setProperty("translate", px.toFixed(1) + "px " + (py + drift).toFixed(1) + "px");
       if (Math.abs(tx - px) > 0.2 || Math.abs(ty - py) > 0.2) request();
     }
@@ -107,16 +114,17 @@
     var starts = [].slice.call(svg.querySelectorAll(".node")).filter(function (n) {
       var k = n.getAttribute("data-node"); return from[k] && !to[k];
     });
-    var busy = true, timers = [];
-    svg.addEventListener("pointerenter", function () { busy = false; timers.forEach(clearTimeout); });
+    var timers = [], running = false;
+    function stop() { timers.forEach(clearTimeout); timers = []; running = false; }
+    svg.addEventListener("pointerenter", stop);
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect();
-      busy = true;
+      if (!es[0].isIntersecting) { stop(); return; }
+      if (running) return; running = true;
       starts.forEach(function (n, i) {
-        timers.push(setTimeout(function () { n.dispatchEvent(new Event("mouseenter")); }, 700 + i * 1300));
+        timers.push(setTimeout(function () { n.dispatchEvent(new Event("mouseenter")); }, 500 + i * 1700));
       });
-      timers.push(setTimeout(function () { svg.dispatchEvent(new Event("mouseleave")); }, 700 + starts.length * 1300));
-    }, { threshold: 0.6 });
+      timers.push(setTimeout(function () { svg.dispatchEvent(new Event("mouseleave")); running = false; }, 500 + starts.length * 1700));
+    }, { threshold: 0.55 });
     io.observe(svg);
   }
 })();
