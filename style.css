@@ -762,7 +762,7 @@ footer{padding:28px 0 42px;font-size:13.5px}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-theme="light"]){color-scheme:dark}}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);letter-spacing:0;font-variant-numeric:tabular-nums}
-.wrap{max-width:1160px;padding:0 var(--pad)}
+.wrap{max-width:1280px;padding:0 var(--pad)}
 a{text-underline-offset:3px}
 p a,li a,.sub a{color:var(--accent-text);text-decoration-thickness:1px}
 
