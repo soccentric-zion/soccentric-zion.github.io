@@ -51,41 +51,60 @@
     document.body.appendChild(rail);
   }
 
-  // ---- one frame of everything that depends on scroll position
+  // ---- one frame of everything that depends on scroll position.
+  // Reads first, then writes, and only where a value changed: no layout thrash, no document-wide custom property.
   var drifters = [].slice.call(document.querySelectorAll(".cards > *, .diffs > *, .pillars > div, .hw > *"));
-  drifters.forEach(function (el, i) { el._k = 14 + (i % 3) * 9; });
-  var ticking = false;
+  drifters.forEach(function (el, i) { el._k = 14 + (i % 3) * 9; el._d = null; });
+  var bar = document.querySelector(".scroll-progress"), lastBar = -1, ticking = false;
+  lit.forEach(function (it) { it.o = it.w.map(function () { return -1; }); });
   function frame() {
     ticking = false;
-    var y = scrollY, max = root.scrollHeight - vh;
-    root.style.setProperty("--flow", max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
-    lit.forEach(function (it) {
-      var r = it.p.getBoundingClientRect();
-      if (r.bottom < -40 || r.top > vh + 40) return;
-      var t = (vh * 0.88 - r.top) / (vh * 0.42 + r.height * 0.6);
-      t = Math.min(1, Math.max(0, t));
-      var n = it.w.length, k = t * (n + 4);
-      for (var i = 0; i < n; i++) {
-        var o = Math.min(1, Math.max(0, k - i)); it.w[i].style.opacity = (0.12 + 0.88 * o).toFixed(2);
+    var y = scrollY, max = root.scrollHeight - vh, i, it, r;
+    // read phase
+    var litT = lit.map(function (it) {
+      r = it.p.getBoundingClientRect();
+      if (r.bottom < -40 || r.top > vh + 40) return -1;
+      return Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.42 + r.height * 0.6)));
+    });
+    var dr = drifters.map(function (el) {
+      r = el.getBoundingClientRect();
+      return (r.bottom < -80 || r.top > vh + 80) ? null : ((r.top + r.height / 2 - vh / 2) / vh) * el._k;
+    });
+    var cur = null;
+    if (rail) {
+      var line = vh * 0.4;
+      dots.forEach(function (d) { if (d.s.getBoundingClientRect().top <= line) cur = d; });
+    }
+    // write phase
+    if (bar) {
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      if (Math.abs(p - lastBar) > 0.0005) { lastBar = p; bar.style.transform = "scaleX(" + p.toFixed(4) + ")"; }
+    }
+    lit.forEach(function (it, n) {
+      var t = litT[n]; if (t < 0) return;
+      var cnt = it.w.length, k = t * (cnt + 4);
+      for (i = 0; i < cnt; i++) {
+        var o = Math.round((0.12 + 0.88 * Math.min(1, Math.max(0, k - i))) * 25) / 25;
+        if (o !== it.o[i]) { it.o[i] = o; it.w[i].style.opacity = o; }
       }
     });
-    drifters.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) return;
-      el.style.setProperty("--dy", (((r.top + r.height / 2 - vh / 2) / vh) * el._k).toFixed(1) + "px");
+    drifters.forEach(function (el, n) {
+      if (dr[n] === null) return;
+      var d = Math.round(dr[n] * 2) / 2;
+      if (d !== el._d) { el._d = d; el.style.translate = "0 " + d + "px"; }
     });
+    var again = false;
     if (pcb) {
-      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      px += (tx - px) * 0.1; py += (ty - py) * 0.1;
       var drift = Math.min(vh * 1.2, y) * 0.24;
-      pcb.style.setProperty("translate", px.toFixed(1) + "px " + (py + drift).toFixed(1) + "px");
-      if (Math.abs(tx - px) > 0.2 || Math.abs(ty - py) > 0.2) request();
+      pcb.style.translate = px.toFixed(1) + "px " + (py + drift).toFixed(1) + "px";
+      again = Math.abs(tx - px) > 0.2 || Math.abs(ty - py) > 0.2;
     }
     if (rail) {
-      var cur = null, line = vh * 0.4;
-      dots.forEach(function (d) { if (d.s.getBoundingClientRect().top <= line) cur = d; });
       dots.forEach(function (d) { d.a.classList.toggle("on", d === cur); });
       rail.classList.toggle("show", y > vh * 0.5);
     }
+    if (again) request();
   }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener("scroll", request, { passive: true }); addEventListener("resize", request);

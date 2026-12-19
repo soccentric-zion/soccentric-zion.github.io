@@ -940,7 +940,7 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 /* ---- hero: the board's 3D render sits behind the text, centred on the hero ---- */
 .hero-pcb{position:absolute;z-index:0;top:50%;right:max(24px,calc(50% - 600px));width:min(490px,38vw);height:auto;transform:translateY(-50%);
  pointer-events:none;user-select:none;
- filter:drop-shadow(0 26px 30px rgba(0,0,0,.28)) drop-shadow(0 0 46px color-mix(in srgb,var(--accent) 20%,transparent));
+ filter:drop-shadow(0 22px 22px rgba(0,0,0,.3));
  animation:pcb-in .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pcb-in{from{opacity:0;transform:translateY(-46%) scale(.97)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 .hero:has(.hero-pcb) > .wrap{position:relative;z-index:2}
@@ -952,9 +952,9 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 
 /* ---- flow: scroll-linked motion layer (decoration only; see flow.js) ---- */
 html.flow .scroll-progress{display:block;position:fixed;top:0;left:0;right:0;height:2px;z-index:50;pointer-events:none;
- background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));transform-origin:0 50%;transform:scaleX(var(--flow,0))}
+ background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));transform-origin:0 50%;transform:scaleX(0);will-change:transform}
 html.flow .hero-pcb{translate:0 0;will-change:translate}
-html.flow p.lit .w{opacity:.24;transition:opacity .12s linear}
+html.flow p.lit .w{opacity:.24}
 html.flow h2.reveal em{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .9s var(--ease) .25s}
 html.flow h2.reveal.in em{background-size:100% 2px}
 html.flow .rcard:hover,html.flow .diff:hover,html.flow .hw-fam:hover,html.flow .glance:hover,html.flow .note:hover{
@@ -974,7 +974,7 @@ html.flow .btn.primary:hover::after{transform:translateX(120%)}
 @media(prefers-reduced-motion:reduce){.rail{display:none}}
 
 /* ---- heavier pass: bolder entrances, scroll reveals, board float, card lift ---- */
-@keyframes flowRise{from{opacity:0;transform:translate3d(0,38px,0);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes flowRise{from{opacity:0;transform:translate3d(0,38px,0)}to{opacity:1;transform:none}}
 html.flow.js-anim .hero .eyebrow,html.flow.js-anim .hero h1,html.flow.js-anim .hero .pitch,html.flow.js-anim .hero .lead,
 html.flow.js-anim .hero .chips,html.flow.js-anim .hero .btns,html.flow.js-anim .hero .byline{animation:flowRise .95s cubic-bezier(.16,1,.3,1) both}
 html.flow.js-anim .hero .eyebrow{animation-delay:.05s}html.flow.js-anim .hero h1{animation-delay:.18s}html.flow.js-anim .hero .pitch{animation-delay:.34s}
@@ -984,12 +984,12 @@ html.flow.js-anim .hero .lead{animation-delay:.48s}html.flow.js-anim .hero .chip
 html.flow .hero-pcb{animation:pcbIn 1.4s cubic-bezier(.16,1,.3,1) .35s both,pcbFloat 7s ease-in-out 1.8s infinite alternate}
 @keyframes pcbInStatic{from{opacity:0;transform:translateY(50px) scale(.94)}to{opacity:1;transform:none}}
 @media(max-width:1100px){html.flow .hero-pcb{animation:pcbInStatic 1.1s cubic-bezier(.16,1,.3,1) .3s both}}
-html.flow.js-anim .reveal{opacity:0;transform:translate3d(0,56px,0) scale(.965);
+html.flow.js-anim .reveal{will-change:opacity,transform;opacity:0;transform:translate3d(0,56px,0) scale(.965);
  transition:opacity .85s var(--ease) calc(var(--i,0)*95ms),transform 1s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*95ms)}
-html.flow.js-anim .reveal.in{opacity:1;transform:none}
+html.flow.js-anim .reveal.in{opacity:1;transform:none;will-change:auto}
 html.flow.js-anim h2.reveal{transform:translate3d(-40px,0,0)}html.flow.js-anim h2.reveal.in{transform:none}
 html.flow .scroll-progress{height:3px;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent)}
-html.flow .cards>*,html.flow .diffs>*,html.flow .pillars>div,html.flow .hw>*{translate:0 calc(var(--dy,0px) + var(--lift,0px));transition:translate .45s cubic-bezier(.16,1,.3,1)}
-html.flow .rcard:hover,html.flow .diff:hover,html.flow .pillars>div:hover,html.flow .hw>*:hover{--lift:-8px;box-shadow:0 22px 40px -22px rgba(0,0,0,.35)!important}
+html.flow .cards>*,html.flow .diffs>*,html.flow .pillars>div,html.flow .hw>*{will-change:translate;transition:scale .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+html.flow .rcard:hover,html.flow .diff:hover,html.flow .pillars>div:hover,html.flow .hw>*:hover{scale:1.025;box-shadow:0 22px 40px -22px rgba(0,0,0,.35)!important}
 html.flow .arch .node{transition:opacity .5s,filter .5s}
 @media(prefers-reduced-motion:reduce){html.flow .hero-pcb{animation:none}}
