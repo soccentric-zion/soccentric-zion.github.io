@@ -1,4 +1,4 @@
-/* SoCcentric platform sites: Swiss engineering monograph & hardware datasheet system. */
+/* SOCCENTRIC platform sites: Swiss engineering monograph & hardware datasheet system. */
 
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/instrument-serif-italic-latin.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
@@ -194,11 +194,6 @@ section{padding:88px 0;border-top:1px solid var(--line)}
   font-size:0.9375rem; color:var(--ink-2);
 }
 .built b{display:block;font:500 0.75rem/1.4 var(--mono);color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
-.more{
-  display:inline-flex; align-items:center; gap:6px; margin:5px 0 -3px; padding:3px 0;
-  font:500 0.8125rem/1.4 var(--mono); color:var(--accent-text); text-decoration:none;
-}
-.more:hover{text-decoration:underline}
 
 .glance{
   padding:24px; border:1px solid var(--line); border-radius:var(--r);
@@ -393,17 +388,6 @@ svg.ext{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-wi
   font:500 0.75rem/1.5 var(--mono); color:var(--muted);
 }
 
-/* footer */
-footer{padding:40px 0 56px;border-top:1px solid var(--line);background:var(--bg)}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
-footer strong{font:500 0.75rem/1 var(--mono);color:var(--muted);letter-spacing:.02em}
-.others{display:flex;flex-wrap:wrap;gap:2px 16px;margin:-3px 0}
-.others a{
-  padding:3px 0;
-  font:500 0.8125rem/1.4 var(--body); color:var(--ink-2); text-decoration:none;
-  transition:color .14s var(--ease);
-}
-.others a:hover{color:var(--accent-text)}
 
 /* responsive */
 @media(min-width:82em){
@@ -466,9 +450,6 @@ footer strong{font:500 0.75rem/1 var(--mono);color:var(--muted);letter-spacing:.
 @media(pointer:coarse){
   .brand,nav .links a,nav a.hire{min-height:44px}
   nav button.theme,nav button.menu{height:44px}
-  .more{margin:-5px 0 -13px;padding:13px 0}
-  .others{gap:0 8px;margin:0 0 0 -4px}
-  .others a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 4px}
 }
 @media(pointer:coarse) and (min-width:22.5em){
   nav button.theme,nav button.menu{width:44px}

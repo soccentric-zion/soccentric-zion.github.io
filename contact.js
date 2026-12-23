@@ -1,4 +1,4 @@
-// Contact dialog for the SoCcentric Pages sites. The form itself is served from soccentric.com.
+// Contact dialog for the SOCCENTRIC Pages sites. The form itself is served from soccentric.com.
 (function(){
   var SRC='https://soccentric.com/contact-embed.html',ORIGIN='https://soccentric.com',d,fr,wait,msg,alt,live,last,ready=false,timer;
   var css='#sc-contact{margin:auto;width:min(94vw,30em);max-height:92vh;max-height:92dvh;padding:0;border:1px solid #383e4b;border-radius:4px;background:#121418;color:#f2f1ec;box-shadow:0 12px 32px rgba(0,0,0,.35);overflow:hidden}'
@@ -16,7 +16,7 @@
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     // The live region must exist before its text changes, or screen readers stay silent.
     live=document.createElement('div');live.setAttribute('role','status');document.body.appendChild(live);
-    d=document.createElement('dialog');d.id='sc-contact';d.setAttribute('aria-label','Contact SoCcentric');
+    d=document.createElement('dialog');d.id='sc-contact';d.setAttribute('aria-label','Contact SOCCENTRIC');
     d.innerHTML='<div class="sc-wait"><p role="status"></p><p hidden><a>Open it on soccentric.com</a> or email <a href="mailto:info@soccentric.com">info@soccentric.com</a>.</p><button type="button">Close</button></div>';
     wait=d.firstChild;msg=wait.children[0];alt=wait.children[1];
     wait.children[2].addEventListener('click',function(){d.close();});
