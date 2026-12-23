@@ -1,5 +1,6 @@
 /* SoCcentric platform sites: Swiss engineering monograph & hardware datasheet system. */
 
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/instrument-serif-italic-latin.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url("fonts/geist-mono-latin.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url("fonts/source-serif-4-latin.woff2") format("woff2")}
@@ -24,6 +25,7 @@
   --code-line:#282c35;
   --display:"Inter",system-ui,-apple-system,sans-serif;
   --serif:"Source Serif 4",Charter,Georgia,serif;
+  --italic:"Instrument Serif",Georgia,serif;
   --body:"Inter",system-ui,-apple-system,sans-serif;
   --mono:"Geist Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -81,8 +83,8 @@ header .wrap{height:60px;display:flex;align-items:center;justify-content:space-b
 .brand i,.brand em{font-style:italic;font-weight:500;padding-right:.04em}
 .brand .mark{width:24px;height:24px;flex:none}
 .brand .mark .pins{stroke:var(--accent);stroke-width:2;stroke-linecap:round;fill:none}
-.brand .mark .pkg{fill:var(--bg)}
-.brand .mark .die{fill:var(--accent)}
+.brand .mark .pkg{fill:var(--accent)}
+.brand .mark .die{fill:var(--bg)}
 header nav{display:flex;align-items:center;gap:6px;min-width:0}
 nav .links{display:flex;align-items:center;gap:1px}
 nav .links a{
@@ -121,8 +123,8 @@ h1{
   letter-spacing:-.035em; margin:0 0 18px; color:var(--ink);
 }
 h1 em{
-  font-family:var(--serif); font-style:italic; font-weight:400;
-  letter-spacing:-.015em; color:var(--ink);
+  font-family:var(--italic); font-style:italic; font-weight:400; font-size:1.08em;
+  letter-spacing:-.01em; color:var(--ink);
 }
 h2{
   font:500 clamp(25px,2.5vw,32px)/1.16 var(--display);
@@ -290,7 +292,7 @@ svg.ext{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-wi
 .arch-svg .bs{font:400 10.5px var(--mono);fill:var(--muted)}
 .arch-svg .ext{font:400 11px var(--mono);fill:var(--muted);text-anchor:end;opacity:0;transition:opacity .16s var(--ease),fill .16s var(--ease)}
 .arch-svg .pill{fill:var(--bg);stroke:var(--line-2);stroke-width:1}
-.arch-svg .pill-t{font:500 11px var(--mono);fill:var(--ink-2)}
+.arch-svg .pill-t{font:500 11px var(--mono);text-anchor:middle;fill:var(--ink-2)}
 .arch-svg .bic{fill:none;stroke:var(--muted);stroke-width:1.2}
 .arch-svg .bid{fill:var(--muted)}
 .arch-svg .edge{stroke:var(--line-2);stroke-width:1.1;fill:none}

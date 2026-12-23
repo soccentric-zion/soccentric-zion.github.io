@@ -1,10 +1,10 @@
 // Contact dialog for the SoCcentric Pages sites. The form itself is served from soccentric.com.
 (function(){
   var SRC='https://soccentric.com/contact-embed.html',ORIGIN='https://soccentric.com',d,fr,last;
-  var css='#sc-contact{margin:auto;width:min(94vw,30em);max-height:92vh;padding:0;border:1px solid rgba(245,230,201,.22);border-radius:18px;background:rgba(21,16,13,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 2em 5em -1em rgba(0,0,0,.6);overflow:hidden}'
-   +'#sc-contact::backdrop{background:rgba(10,7,5,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}'
+  var css='#sc-contact{margin:auto;width:min(94vw,30em);max-height:92vh;padding:0;border:1px solid #383e4b;border-radius:4px;background:#121418;box-shadow:0 12px 32px rgba(0,0,0,.35);overflow:hidden}'
+   +'#sc-contact::backdrop{background:rgba(5,6,8,.76)}'
    +'#sc-contact iframe{display:block;width:100%;height:560px;max-height:92vh;border:0;background:transparent;color-scheme:dark}'
-   +'.sc-toast{position:fixed;left:50%;bottom:2em;transform:translateX(-50%);z-index:2147483000;max-width:90vw;padding:.8em 1.4em;border-radius:999px;background:rgba(21,16,13,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(245,230,201,.22);color:#fbf3e4;font:500 .85rem ui-monospace,Menlo,monospace}';
+   +'.sc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483000;max-width:90vw;padding:10px 16px;border-radius:3px;background:#121418;border:1px solid #383e4b;color:#f2f1ec;font:500 13px/1.4 ui-monospace,Menlo,monospace}';
   function build(){
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     d=document.createElement('dialog');d.id='sc-contact';d.setAttribute('aria-label','Contact SoCcentric');
