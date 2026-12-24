@@ -362,6 +362,9 @@ svg.ext{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-wi
   padding:40px; border:1px solid var(--line); border-radius:var(--r);
   background:var(--bg-3);
 }
+.help .diffs{margin-top:24px}
+.help .ask{margin:24px 0 16px;color:var(--ink)}
+.help .lead{max-width:none}
 .svc{
   list-style:none; margin:0 0 32px; padding:0;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -399,7 +402,8 @@ svg.ext{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-wi
   header.open nav .links{display:flex}
   nav .links a{display:flex;flex:none;min-height:40px;padding:0 12px;font-size:0.9375rem}
   .hw,.cards,.svc{grid-template-columns:1fr}
-  .pillars,.diffs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diffs{grid-template-columns:1fr}
   .inds ul{grid-template-columns:repeat(3,minmax(0,1fr))}
   .arch-svg{min-width:1000px}
   .arch-hint:not([hidden]){display:block;margin:0 0 12px;font:500 0.75rem var(--mono);color:var(--muted)}
