@@ -491,4 +491,4 @@ main.wrap>section{border-top:0}
 
 /* header entrance: top menu fades in after 2s on every page */
 @keyframes headerIn{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
-html.js-anim header{opacity:0;animation:headerIn 3s var(--ease) 1s both}
+html.js-anim header{opacity:0;animation:headerIn 3s ease-in-out 1s both}
