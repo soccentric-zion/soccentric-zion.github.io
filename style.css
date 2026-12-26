@@ -488,3 +488,7 @@ html.js-anim .hero-pcb{opacity:0;animation:heroBoard 1.05s var(--ease) .12s both
 
 /* 404 */
 main.wrap>section{border-top:0}
+
+/* header entrance: top menu fades in after 2s on every page */
+@keyframes headerIn{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
+html.js-anim header{opacity:0;animation:headerIn .6s var(--ease) 2s both}
