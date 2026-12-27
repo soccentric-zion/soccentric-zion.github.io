@@ -145,7 +145,7 @@ h4{font:500 1rem/1.3 var(--display);letter-spacing:-.01em;margin:0 0 4px;color:v
 .lead,.sub{text-wrap:pretty}
 .sub:has(+.sub){margin-bottom:12px}
 
-/* hero — balanced 2-column datasheet layout with framed 3D PCB render */
+/* hero — balanced 2-column datasheet layout with a 3D PCB render */
 .hero{
   max-width:1440px; min-height:calc(100vh - 60px); min-height:calc(100svh - 60px); margin:0 auto; padding:80px 32px;
   display:grid; grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);
@@ -155,9 +155,11 @@ h4{font:500 1rem/1.3 var(--display);letter-spacing:-.01em;margin:0 0 4px;color:v
 .hero .lead{margin-bottom:32px}
 .hero-pcb{
   display:block; width:100%; height:auto;
-  padding:20px; border:1px solid var(--line); border-radius:var(--r);
-  background:var(--bg-2);
+  padding:20px;
+  /* no frame: a glow follows the outline of the transparent render and fades into the page */
+  filter:drop-shadow(0 20px 36px rgba(15,17,21,.24));
 }
+:root[data-theme="dark"] .hero-pcb{filter:drop-shadow(0 0 1px #8b94a6) drop-shadow(0 0 40px rgba(122,136,162,.42))}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
   display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 20px; text-align:center;
