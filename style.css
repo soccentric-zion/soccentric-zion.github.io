@@ -540,6 +540,5 @@ html.js-anim header{opacity:0;animation:headerIn 3s ease-in-out 1s both}
   .ind td::before{content:attr(data-l) ": ";font-weight:500;color:var(--ink)}
 }
 @media(pointer:coarse){.inds li a{min-height:44px}}
-.ind.text article>:is(p,ul){max-width:46em}
 .ind.text .reg{padding-left:16px;border-left:2px solid var(--line-2)}
 .ind.text .btns{margin-top:24px}
