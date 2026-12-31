@@ -21,3 +21,17 @@ help:
 	@echo "  make build   Print a no-op build message"
 	@echo "  make clean   Print a no-op clean message"
 	@echo "  make help    Show this help"
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+
+.PHONY: setup
+setup:
+	@echo "soccentric-zion.github.io: not applicable: this repository has no setup step."
+
+.PHONY: test
+test:
+	@echo "soccentric-zion.github.io: not applicable: this repository has no test step."
+
+.PHONY: lint
+lint:
+	@echo "soccentric-zion.github.io: not applicable: this repository has no lint step."

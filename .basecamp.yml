@@ -1,8 +1,15 @@
-# Basecamp pipeline. This repository has nothing to compile; `make build`
-# prints a no-op message so every repository runs the same pipeline.
-# Needs only make. No sudo is used anywhere.
+# Basecamp pipeline. Stages run in order; the first failure stops the run.
+# Runs on a stock Ubuntu with make and Docker installed and the user in the
+# docker group. No sudo is used anywhere.
 version: 1
 
 stages:
+  - name: setup
+    run: 'echo "not applicable: this repository has nothing to set up"'
   - name: build
     run: make build
+  - name: test
+    run: 'echo "not applicable: this repository has no automated tests"'
+  - name: lint
+    run: 'echo "not applicable: this repository has no linter configured"'
+    allow_failure: true
